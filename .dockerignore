@@ -1,0 +1,9 @@
+.git
+applog
+db_data
+venv
+README.md
+.env
+.gitignore
+.idea
+__pycache__

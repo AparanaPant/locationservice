@@ -1,18 +1,9 @@
-from dotenv import load_dotenv
-from flask import Flask
-from werkzeug.utils import import_string
+import os
 
-from core.exceptions.register_handlers import register_handlers
-from core.extensions.database.mongodb_config import mongo
-from register_blueprint import register_blueprint
+from dotenv import load_dotenv
+
+from api.app import create_app
 
 load_dotenv('.env')
 
-
-def create_app(config):
-    app = Flask(__name__)
-    app.config.from_object(import_string(config)())
-    register_blueprint(app)
-    mongo.init_app(app)
-    register_handlers(app)
-    return app
+app = create_app(os.environ.get("CONFIG"))
